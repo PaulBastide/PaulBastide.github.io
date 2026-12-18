@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paul Bastide</title>
+<link rel="stylesheet" href="css/1.css" media="screen">
+<style media="screen">
+/* Keep the quote rules with their HTML so the two publish together. */
+.quotes {
+  display: grid;
+  grid: auto / minmax(0, 1fr);
+  margin: 25px 0;
+}
+.quotes::before { content: none; }
+.quotes > div {
+  display: block;
+  grid-area: 1 / 1;
+  visibility: hidden;
+  animation: sidebar-quote-turn 105s step-end infinite;
+}
+.quotes > div:first-child { visibility: visible; }
+.quotes > div:nth-child(2) { animation-delay: 15s; }
+.quotes > div:nth-child(3) { animation-delay: 30s; }
+.quotes > div:nth-child(4) { animation-delay: 45s; }
+.quotes > div:nth-child(5) { animation-delay: 60s; }
+.quotes > div:nth-child(6) { animation-delay: 75s; }
+.quotes > div:nth-child(7) { animation-delay: 90s; }
+.quotes p { margin: 0; }
+
+/* Each quote is visible for the first 15 seconds of its 105-second cycle. */
+@keyframes sidebar-quote-turn {
+  from { visibility: visible; }
+  14.285714%, to { visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quotes > div { animation: none; }
+}
+
+/* Where a per-load draw is available, show that one quote until reload. */
+@supports (grid-template-columns: repeat(random(1, 7, 1), 0) 1fr) {
+  .quotes {
+    grid-auto-flow: column;
+    grid-auto-columns: 0;
+    grid-template-columns: repeat(random(1, 7, 1), 0) 1fr;
+  }
+  .quotes::before { content: ""; }
+  .quotes > div {
+    grid-area: auto;
+    visibility: visible;
+    animation: none;
+    container-type: inline-size;
+    overflow: hidden;
+  }
+  @container (width: 0px) {
+    .quotes p { display: none; }
+  }
+}
+</style>
+</head>
+<body>
+<header id="header">
+  <h1>Paul Bastide</h1>
+  <nav>
+    <ul>
+      <li><a href="#Situation">Interests</a></li>
+      <li><a href="#Publications">Publications</a></li>
+      <li><a href="#Talks">Talks</a></li>
+      <li><a href="#Workshops">Workshop</a></li>
+      <li><a href="#Teaching">Teachings</a></li>
+      <li><a href="./cv.pdf">CV</a></li>
+    </ul>
+  </nav>
+</header>
+<div class="page-layout">
+  <aside id="sidebar">
+    <img class="portrait" src="images/paul.png" alt="Paul Bastide" width="350" height="252">
+    <div class="quotes" lang="fr">
+      <div><p>Les entiers c'est pas des nombres <span class="quote-credit">- Zoé</span></p></div>
+      <div hidden><p>Les sous-ensembles dans les grands ensembles s'assemblent <span class="quote-credit">- MC Solaar</span></p></div>
+      <div hidden><p>Le chemin le plus court entre deux points est la ligne droite, à condition qu'ils soient bien alignés <span class="quote-credit">- Pierre Dac</span></p></div>
+      <div hidden><p>J'ai envie d'espérer à croire... <span class="quote-credit">- Paul</span></p></div>
+      <div hidden><p>J'ai consacré la moitié de ma vie aux mathématiques, et le reste, je l'ai gaspillé <span class="quote-credit">- Ludovic Morin</span></p></div>
+      <div hidden><p>1/2 est un point fixe de la fonction identité <span class="quote-credit">- Pierre Etienne Pion</span></p></div>
+      <div hidden lang="en"><p>There is no last time <span class="quote-credit">- 翘楚</span></p></div>
+    </div>
+    <div class="profile-contact">
+      <h2>Contact</h2>
+      <p>paul.bastide[at]<span>ens-rennes.fr</span></p>
+      <p><i>Last updated <time datetime="2026-12-15">15 December 2026</time></i></p>
+    </div>
+  </aside>
+  <main id="content">
+    <h2 id="Situation">Interests and Current situation</h2>
+    <p> I'm broadly interested in combinatorics, graph theory and algorithms. </p>
+    <p>
+      I am currently working as a postdoctoral researcher under the supervision of <a href="https://www.mimuw.edu.pl/~mp248287/"><span class="highlight"> Micha&#322; Pilipczuk </span></a> in TU Damrstadt. Before that I was a Postdoctoral Research Associate for 1-year at the University of Oxford with <a href="https://people.maths.ox.ac.uk/keevash/"><span class="highlight"> Peter Keevash </span></a> in the Discrete Mathematics group.
+      I did my PhD in Computer Science at LaBRI (Bordeaux, France) and TU Delft (Delft, Netherlands) with<a href="https://www.labri.fr/perso/mbonamy/"><span class="highlight"> Marthe Bonamy </span></a>and<a href="https://cgroenland.wordpress.com/"><span class="highlight"> Carla Groenland</span></a> on local substructures in combinatorial objects. You can find the manuscript of my thesis <a href="./thesis.pdf"><span class="highlight"> here </span></a>.
+    </p>
+    <p>
+      You can find a link to my google scholar profile <a href="https://scholar.google.com/citations?user=-M0lfqEAAAAJ&amp;hl=fr"><span class="highlight">here</span></a> and my curriculum vitea <a href="./cv.pdf"><span class="highlight">here</span></a>.
+    </p>
+    <br>
+    <section class="publications" aria-labelledby="Publications">
+      <h2 id="Publications">Publications</h2>
+      <h3> 2026 </h3>
+      <ul>
+        <li> P. Bastide, C. Groenland, L. Michel, C. Rambaud <a href="https://arxiv.org/abs/2511.22604"> <span class="highlight"> Improved exploration of temporal graphs </span>ACM-SIAM Symposium on Discrete Algorithms (SODA 2027)</a></li>
+      </ul>
+      <h3> 2025 </h3>
+      <ul>
+        <li> P. Bastide, J. Duron, J. Hodor, W. Liu, X. Nie <a href="https://arxiv.org/abs/2511.03524"> <span class="highlight"> Counterexamples to statements on isometric graph coverings </span></a></li>
+        <li> P. Bastide, A. Bishnoi, C. Groenland, D. Gijswijt, R. Joshi <a href ="https://arxiv.org/abs/2510.18529"> <span class="highlight"> Circular sorting, strong complete mappings and wreath product constructions </span> Submitted to Combinatorial Theory (CT) </a></li>
+        <li> P. Bastide, J. Hodor, H. La, W.T. Trotter <a href="https://arxiv.org/abs/2510.00928"> <span class="highlight"> Cube Height, Cube Width and Related Extremal Problems for Posets</span> SIDMA </a> </li>
+        <li> P. Bastide, Carla Groenland, Rajko Nenadov <a href="https://arxiv.org/abs/2509.17820"> <span class="highlight"> Smaller universal posets </span> Combinatorial Theory (CT) </a> </li>
+        <li> P. Bastide,  L. Esperet, C. Groenland, Hilaire, C. Rambaud, A. Wesolek <a href ="https://arxiv.org/pdf/2504.19582"> <span class="highlight"> Faithful universal graphs for minor-closed classes </span> SIDMA </a></li>
+      </ul>
+      <h3> 2024 </h3>
+      <ul>
+        <li> P. Bastide, C. Groenland <a href="https://arxiv.org/abs/2410.12594"> <span class="highlight"> Quasi-linear distance query reconstruction for graphs of bounded treelength </span> IPEC 2024</a></li>
+        <li> P. Bastide, C. Legrand-Duchesne and A. Müyesser <a href="https://arxiv.org/abs/2409.06640"> <span class="highlight"> Random embeddings of bounded degree trees with optimal spread </span> Combinatorics, Probability and Computing (CPC) 2024 </a></li>
+        <li> P. Bastide <a href="https://arxiv.org/abs/2407.17376"> <span class="highlight"> Distance Reconstruction of Sparse Random Graphs </span> Submitted to E-jc </a> </li>
+        <li> P. Bastide, C. Hilaire, and E. Robinsonn <a href="https://arxiv.org/abs/2403.05360"> <span class="highlight"> Path eccentricity of k-AT-free graphs and application on graphs with the consecutive ones property </span> Discrete Mathematics 2024 </a> </li>
+      </ul>
+      <h3> 2023</h3>
+      <ul>
+        <li> P. Bastide, C. Groenland, M.R. Ivan and T. Johnston <a href="https://arxiv.org/abs/2310.04634"> <span class="highlight"> A Polynomial upper Bound for Poset Saturation </span> European Journal of Combinatorics (E-JC) 2023 </a> </li>
+        <li> P. Bastide, C. Groenland <a href="https://arxiv.org/abs/2306.05979"> <span class="highlight"> Optimal distance query reconstruction for graphs without long induced cycles </span> Random Structures and Algorithms (RSA) 2023 </a> </li>
+        <li> P. Bastide, L. Cook, J. Erickson, C, Groenland, M. van Kreveld, I. Mannens and J. L. Vermeulen <a href="https://arxiv.org/abs/2303.06609"> <span class="highlight"> Reconstructing Graphs from Connected Triples </span> International Workshop on Graph-Theoretic Concepts in Computer Science, (WG) 2023 </a> </li>
+      </ul>
+      <h3> 2022</h3>
+      <ul>
+        <li> P. Bastide, C. Groenland, H. Jacob, and T. Johnston, <a href="https://arxiv.org/abs/2207.07391"> <span class="highlight"> Exact antichain saturation numbers via a generalisation of a result of Lehman-Ron</span> Combinatorial Theory (CT) 2022 </a> </li>
+      </ul>
+      <h3> 2021</h3>
+      <ul>
+        <li> P. Bastide, M. Bonamy, P. Charbit, T. Pierron, and M. Rabie, <a href="https://arxiv.org/abs/2110.10530"> <span class="highlight"> Improved pyrotechnics : Closer to the burning graph conjecture</span>  Electronic Journal of Combinatorics (e-JC), 2021 </a> </li>
+        <li> P. Bastide and P. Fraigniaud, <a href = "https://doi.org/10.4230/LIPIcs.DISC.2021.47"> <span class="highlight"> Brief annoucement: On extending Brandt's Speedup Theorem from LOCAL to round-based full-information models</span><span class="citation-separator">,</span> Symposium on Distributed Computing (DISC) 2021 </a> </li>
+        <li> P. Bastide, G. Giakkoupis, and H. Saribekyan, <a href="https://hal.inria.fr/hal-02987598"> <span class="highlight"> Self-Stabilizing Clock Synchronization with 1-bit Messages</span><span class="citation-separator">,</span> ACM-SIAM Symposium on Discrete Algorithms (SODA) 2021</a> </li>
+      </ul>
+    </section>
+    <br>
+
+    <h2 id="Teaching">Teachings</h2>
+    <ul>
+      <li> During 2024-2025 I teached a PhD level course on Expanders graphs and how to uses them (4h)</li>
+      <li> During 2024-2025 I teached a Master 2 Course on Reconstruction Problem in Graph Theory (2h)</li>
+      <li> During 2023-2024 I co-supervised a Bachelor student project with Carla Groenland</li>
+      <li> During 2023-2024 I teached a Master 2 Course of Probabilistic and Extremal Combinatorics in the Netherlands (Teaching Assistant, 32h) </li>
+      <li> During 2022-2023 I teached Cryptography and Security at IUT Bordeaux (32h)</li>
+      <li> During 2022-2023 I teached teach Efficient Coding at IUT Bordeaux (32h)</li>
+    </ul>
+    <br>
+    <h2 id="Talks">Talks</h2>
+    <p> Places where you might have seen me talking: </p>
+    <ul>
+      <li> Tu Darmstadt SEAL Seminar, 2027</li>
+      <li> ICALP Invited talk (mini-symposium) AATG IX, 2026 <a href="https://www.youtube.com/watch?v=y1Lhn4FPsZM&list=PLXDiK626Y4BM&index=6"> <span class="highlight"> recording </span> </a> </li>
+      <li> Liverpool Combinatorics Seminar, Liverpool, 2026</li>
+      <li> Bermingham Discrete Mathematics Seminar, Bermingham, 2026</li>
+      <li> Journées Graphes et Algorithmes, JGA, 2026 </li>
+      <li> Jagiellonian University TCS Seminar, 2026 <a href="https://www.youtube.com/watch?v=Q2dL5mcQyDs"> <span class="highlight"> recording</span> </a></li>
+      <li> Oxford Combinatorics Seminar, 2026</li>
+      <li> Journées Graphes et Algorithmes, JGA, 2025 </li>
+      <li> Shandong University Sino-French International Conference on Graph Theory, Combinatorics and Algorithms, 2025 </li>
+      <li> Thesis Defense, Bordeaux, 2025 </li>
+      <li> TU Delft Discrete Mathematics and Optimisation seminar, 2025</li>
+      <li> London Combinatorics Seminars (UCL/LSE), 2024</li>
+      <li> ALGO2024 International Symposium on Parameterized and Exact Computation, Egham, 2024</li>
+      <li> Grenoble University Combinatoric Seminar, 2024 </li>
+      <li> Journées Graphes et Algorithmes, JGA, 2024 </li>
+      <li> Jagiellonian University TCS Seminar, 2024 <a href="https://www.youtube.com/watch?v=eGPB9o1YzsM"> <span class="highlight"> recording </span></a></li>
+      <li> Umeå Discrete Mathematics Seminar, 2024 </li>
+      <li> Postgraduate Combinatorial Conference (PCC), 2024</li>
+      <li> Oxford Discrete Mathematics and Probability Seminar, 2023 <a href ="https://www.youtube.com/watch?v=W31Fjo29sdM"> <span class="highlight"> recording </span> </a> </li>
+      <li> TU Delft Phd Seminar, 2023 </li>
+      <li> Journées Graphes et Algorithmes, JGA, 2023 </li>
+      <li> Eurocomb Pragues, 2023 </li>
+      <li> Workshop on Graph-Theoretic Concepts in Computer Science, WG, 2023 </li>
+      <li> London Combinatorics Seminars (UCL/LSE), 2023 </li>
+      <li> Journées Graphes et Algorithmes, JGA, 2022 </li>
+      <li> Symposium on Distributed Computing, DISC, 2021 </li>
+      <li> British Combinatorial Conference, BCC, 2021 </li>
+      <li> Journées Graphes et Algorithmes, JGA, 2021 </li>
+    </ul>
+    <br>
+    <h2 id="Workshops">Workshop and Conferences</h2>
+    <p> Places where you might have seen me not talking: </p>
+    <ul>
+      <li> Workshop on Graph theory and Algorithm, Jinan, 2026 </li>
+      <li> Cross-Community Collaborations in Combinatorics, Banff, 2026</li>
+      <li> Workshop on Graph theory and Algorithm, Jinan, 2025</li>
+      <li> New Perspectives in Colouring and Structure, Banff, 2024</li>
+      <li> Order and Geometry 2024, Wittenberg, 2024</li>
+      <li> Labelling Data using the Crowd Workshop, Bristol, 2024 </li>
+      <li> Young Researchers in Combinatorics, ICMS, 2022, <a href="https://www.icms.org.uk/workshops/2022/young-researchers-combinatorics"> YRC </a> </li>
+      <li> Sparse Graph Coalition Workshop on Directed Graphs, 2022 </li>
+      <li> 1st Bègles Graph Workshop, 2022 </li>
+    </ul>
+
+    <br>
+    <h2 id="Misc">Reviews</h2>
+    <p> I have reviewed for the following maths journals: </p>
+    <ul>
+      <li> Proceeding of London Mathematical Society (Proc. of. LMS) </li>
+      <li> Bulletin of London Mathematical Society (Bull. of. LMS)</li>
+      <li> Journal of Combinatorial Thoery, Series B (JCT-b)</li>
+      <li> SIAM Journal on Discrete Mathematics (SIDMA) </li>
+      <li> Combinatorics, Probability and Computing (CPC) </li>
+      <li> European Journal of Combinatorics (EJC) </li>
+      <li> Electronic Jounral of Combinatorics (e-JC) </li>
+      <li> International Conference on Randomization and Computation (RANDOM)</li>
+      <li> European Symposium on Algorithms (ESA) </li>
+      <li> Discrete Mathematics (DM) </li>
+    </ul>
+
+    <p> I have reviewed for the following CS conferences: </p>
+    <ul>
+      <li> IEEE Symposium on Foundations of Computer Science (FOCS) </li>
+      <li> ACM-SIAM Symposium on Discrete Algorithms (SODA) </li>
+      <li> International Conference on Randomization and Computation (RANDOM)</li>
+      <li> European Symposium on Algorithms (ESA) </li>
+    </ul>
+  </main>
+</div>
+</body>
+</html>
